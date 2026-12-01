@@ -8,6 +8,7 @@ import { BridgeTrafficFlowScene } from "./bridge-traffic-flow-scene";
 import { BridgeTransitionScene } from "./bridge-transition-scene";
 import { BridgeOpenScene } from "./bridge-open-scene";
 import { BridgeEstimatedWaitTimeStatus } from "./bridge-estimated-wait-time";
+import { usePrefersReducedMotion } from "@/src/lib/hooks/use-prefers-reduced-motion";
 
 const SCENE_FADE_DURATION = 260;
 
@@ -136,20 +137,4 @@ function getBridgeSceneSummary(state: CurrentBridgeState | null) {
     }
 
     return "Bridge status is unknown.";
-}
-
-function usePrefersReducedMotion() {
-    const [reduceMotion, setReduceMotion] = useState(false);
-
-    useEffect(() => {
-        const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const updatePreference = () => setReduceMotion(mediaQuery.matches);
-
-        updatePreference();
-        mediaQuery.addEventListener("change", updatePreference);
-
-        return () => mediaQuery.removeEventListener("change", updatePreference);
-    }, []);
-
-    return reduceMotion;
 }
