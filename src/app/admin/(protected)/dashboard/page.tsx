@@ -5,6 +5,7 @@ import { useAuth } from "@/src/features/auth/hooks/use-auth";
 import { BridgeStatusCard } from "@/src/features/bridge-state/components/bridge-status-card";
 import { BridgeStateEditor } from "@/src/features/bridge-state/components/bridge-state-editor/bridge-state-editor";
 import { BridgeDataSourceToggle } from "@/src/features/bridge-state/components/bridge-data-source-toggle";
+import { DeviceScreenCard } from "@/src/features/device-screen/components/device-screen-card";
 import { SimulationGenerator } from "@/src/features/simulations/components/simulation-generator";
 
 export default function AdminDashboard() {
@@ -42,6 +43,8 @@ export default function AdminDashboard() {
         <BridgeDataSourceToggle />
         <br />
         <BridgeStatusCard />
+        <br />
+        <DeviceScreenCard />
         <br />
         <BridgeStateEditor />
         <br />
