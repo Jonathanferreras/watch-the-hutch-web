@@ -105,7 +105,7 @@ The edge device (`wth-edge-device`, `publisher.driver = "firestore"`) writes `br
 
 ## Device screen (`features/device-screen`)
 
-The admin dashboard's **Device Screen** card plays the same pixel-art canal the Pi shows on its round GC9A01 screen. `screen-art/` is a TypeScript port of `wth_edge/display/art/kit.py`, `lofi.py` and `live.py` from wth-edge-device, down to Pillow's line, polygon and ellipse rules and Python's `random.Random`, so a frame matches the Pi's pixel for pixel. **Change both repos together.** To check a change, render the same states on both sides and compare the raw RGB (the Pi's `DEMOS` are mirrored in `screen-art/demos.ts`).
+The **Device Screen** card on `/admin/device_ui` (linked from the dashboard's **Device UI** button) plays the same pixel-art canal the Pi shows on its round GC9A01 screen. `screen-art/` is a TypeScript port of `wth_edge/display/art/kit.py`, `lofi.py` and `live.py` from wth-edge-device, down to Pillow's line, polygon and ellipse rules and Python's `random.Random`, so a frame matches the Pi's pixel for pixel. **Change both repos together.** To check a change, render the same states on both sides and compare the raw RGB (the Pi's `DEMOS` are mirrored in `screen-art/demos.ts`).
 
 Inputs are rebuilt into the Pi's `state.json` shape by `toScreenInput` (`device-screen.scene-state.ts`):
 
