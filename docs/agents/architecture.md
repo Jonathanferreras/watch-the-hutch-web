@@ -32,6 +32,7 @@ src/
 │       └── (protected)/                  # Route group (no URL segment)
 │           ├── layout.tsx                # Client-side auth gate → redirects to /admin/login
 │           ├── dashboard/page.tsx        # "/admin/dashboard"
+│           ├── device_ui/page.tsx        # "/admin/device_ui"
 │           └── simulations/[simulationId]/page.tsx   # "/admin/simulations/:id" playback
 ├── components/                           # Cross-feature UI (PascalCase filenames)
 │   ├── Navbar.tsx
@@ -39,9 +40,11 @@ src/
 ├── features/                             # Domain modules (kebab-case filenames)
 │   ├── auth/
 │   ├── bridge-state/
+│   ├── device-screen/                    # The edge device's round-screen animation, ported (see domain-model.md)
 │   └── simulations/
 └── lib/
     ├── errors.ts                         # errorMessage / toError / logError
+    ├── hooks/                            # Hooks shared across features (usePrefersReducedMotion)
     └── firebase/                         # sdk.ts (singleton init), auth.ts, db.ts, collections.ts
 ```
 
@@ -82,7 +85,8 @@ Inside a feature, use relative imports such as `../bridge-state.types` and `../.
 | --- | --- | --- | --- |
 | `/` | `app/page.tsx` | public | `useBridgeState()` → loading, error or empty state, or `<BridgeStateExperience state={data}/>` |
 | `/admin/login` | `app/admin/login/page.tsx` | public | Email/password form → `useAuth().login` → `/admin/dashboard` |
-| `/admin/dashboard` | `app/admin/(protected)/dashboard/page.tsx` | signed in | `BridgeDataSourceToggle`, `BridgeStatusCard`, `BridgeStateEditor`, `SimulationGenerator`, Logout |
+| `/admin/dashboard` | `app/admin/(protected)/dashboard/page.tsx` | signed in | `BridgeDataSourceToggle`, `BridgeStatusCard`, `BridgeStateEditor`, `SimulationGenerator`, Device UI link, Logout |
+| `/admin/device_ui` | `app/admin/(protected)/device_ui/page.tsx` | signed in | `BridgeDataSourceToggle`, `DeviceScreenCard` (the edge device's screen animation), back link |
 | `/admin/simulations/[simulationId]` | `app/admin/(protected)/simulations/[simulationId]/page.tsx` | signed in and owner | `useSimulation(id)` → `<SimulationPlayback/>` |
 
 The admin gate in `(protected)/layout.tsx` is **client-side only**. It reads `useAuthContext()`, shows "Loading..." while auth resolves, and calls `router.push("/admin/login")` when there's no user. Any real authorization has to come from Firestore security rules, which aren't in this repo yet. See [known-gaps.md](./known-gaps.md).

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/src/features/auth/hooks/use-auth";
 import { BridgeStatusCard } from "@/src/features/bridge-state/components/bridge-status-card";
@@ -28,13 +29,19 @@ export default function AdminDashboard() {
           <h3 className="text-lg font-semibold">Admin Dashboard</h3>
         </div>
 
-        <button
-          className="rounded border px-3 py-2 disabled:cursor-not-allowed disabled:opacity-60"
-          disabled={loading}
-          onClick={handleLogout}
-        >
-          {loading ? "Logging out..." : "Logout"}
-        </button>
+        <div className="flex items-center gap-2">
+          <Link className="rounded border px-3 py-2" href="/admin/device_ui">
+            Device UI
+          </Link>
+
+          <button
+            className="rounded border px-3 py-2 disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={loading}
+            onClick={handleLogout}
+          >
+            {loading ? "Logging out..." : "Logout"}
+          </button>
+        </div>
       </div>
 
       {error ? <p className="text-sm text-red-600">{error.message}</p> : null}

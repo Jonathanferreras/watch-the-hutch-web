@@ -17,7 +17,7 @@ Read this before you assume something works. Each item says where in the code it
 
 ## Product
 
-- **Device history isn't shown.** The edge device writes `deviceEvents` and `devices/{id}` (admin-readable), but no page reads them yet, and there are no daily aggregates.
+- **Device history isn't shown.** The edge device writes `deviceEvents` and `devices/{id}` (admin-readable), and only the dashboard's Device Screen card reads them (latest device and recent boat events); there's no history view and no daily aggregates.
 - **The Navbar has a placeholder "Install App" button** with no handler, and there's no PWA manifest or service worker. The Navbar has no links (the About link was removed).
 - **Dark mode is turned off.** The `prefers-color-scheme` block in `globals.css` is commented out.
 - `BridgeStatusCard` and parts of the dashboard use deliberately plain admin styling, including inline `style={{ maxWidth: "768px" }}` and `<br />` spacers.

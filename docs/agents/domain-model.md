@@ -103,6 +103,18 @@ The edge device (`wth-edge-device`, `publisher.driver = "firestore"`) writes `br
 
 `getDisplayedBridgeState` (`bridge-state.freshness.ts`) is what the public page shows: a **device** state older than `DEVICE_STALE_AFTER_MINUTES` (25) is shown as unknown, with a notice, instead of as a position that may have changed. Admin states never go stale.
 
+## Device screen (`features/device-screen`)
+
+The **Device Screen** card on `/admin/device_ui` (linked from the dashboard's **Device UI** button) plays the same pixel-art canal the Pi shows on its round GC9A01 screen. `screen-art/` is a TypeScript port of `wth_edge/display/art/kit.py`, `lofi.py` and `live.py` from wth-edge-device, down to Pillow's line, polygon and ellipse rules and Python's `random.Random`, so a frame matches the Pi's pixel for pixel. **Change both repos together.** To check a change, render the same states on both sides and compare the raw RGB (the Pi's `DEMOS` are mirrored in `screen-art/demos.ts`).
+
+Inputs are rebuilt into the Pi's `state.json` shape by `toScreenInput` (`device-screen.scene-state.ts`):
+
+- **Bridge, traffic, wait:** `bridgeState/current` through `getDisplayedBridgeState`, so an admin override shows the admin's state (the card says so).
+- **Telemetry, status, recording, weather, quiet hours, temperature unit:** `devices/{id}` (the newest `lastSeenAt`), from `telemetry` and `telemetry.screen`. The Pi sends these every `publisher.interval_s`. Older than `DEVICE_OFFLINE_AFTER_MINUTES` (15) and the screen goes dark as "offline".
+- **Boat:** the newest `boat_started`/`boat_ended` in the last 25 `deviceEvents`; a start older than 30 minutes with no end is ignored.
+
+In **Local (Demo)** the repository reads `localStorage["device-snapshot"]` (same shape as the Firestore documents), or a healthy demo device that reports every minute, so the screen follows the local bridge state. The card's picker also plays each demo state. With reduced motion the canvas shows one still frame.
+
 ## Event history (`events` collection)
 
 Each Firebase `updateCurrentBridgeState` also writes an event document in the same batch: `id`, `sourceId`, `sourceType`, `position`, `positionConfidence`, north/south traffic and their confidences, `occurredAt` and `createdAt` (server timestamps).
